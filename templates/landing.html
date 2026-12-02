@@ -20,7 +20,7 @@
     </p>
     <div class="hero-actions">
         <a href="{{ url_for('register') }}" class="btn-dark">Create free account</a>
-        <a href="#" class="btn-dark">See how it works</a>
+        <a href="#" class="btn-dark" id="open-demo">See how it works</a>
     </div>
 
     <div class="dashboard-preview">
@@ -91,4 +91,51 @@
     </div>
 </section>
 
+<div class="modal" id="demo-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Spendly demo video">
+        <button type="button" class="modal-close" aria-label="Close video">&times;</button>
+        <div class="modal-video">
+            <iframe id="demo-video"
+                    data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                    title="Spendly demo"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var openBtn = document.getElementById('open-demo');
+        var modal = document.getElementById('demo-modal');
+        var video = document.getElementById('demo-video');
+        var closeBtn = modal.querySelector('.modal-close');
+
+        function openModal(e) {
+            e.preventDefault();
+            video.src = video.dataset.src;
+            modal.hidden = false;
+            closeBtn.focus();
+        }
+
+        function closeModal() {
+            modal.hidden = true;
+            video.src = '';
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !modal.hidden) closeModal();
+        });
+    })();
+</script>
 {% endblock %}
