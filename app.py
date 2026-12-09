@@ -1,6 +1,8 @@
-from flask import Flask, render_template
+import sqlite3
 
-from database.db import get_db, init_db, seed_db
+from flask import Flask, redirect, render_template, request, url_for
+
+from database.db import create_user, get_db, get_user_by_email, init_db, seed_db
 
 app = Flask(__name__)
 
@@ -18,14 +20,50 @@ def landing():
     return render_template("landing.html")
 
 
-@app.route("/register")
+@app.route("/register", methods=["GET", "POST"])
 def register():
-    return render_template("register.html")
+    if request.method == "GET":
+        return render_template("register.html")
+
+    name = request.form.get("name", "").strip()
+    email = request.form.get("email", "").strip().lower()
+    password = request.form.get("password", "")
+    confirm_password = request.form.get("confirm_password", "")
+
+    def show_error(message):
+        return render_template(
+            "register.html", error=message, name=name, email=email
+        )
+
+    if not name or not email or not password or not confirm_password:
+        return show_error("All fields are required.")
+
+    local, _, domain = email.partition("@")
+    if not local or "." not in domain or domain.startswith(".") or domain.endswith("."):
+        return show_error("Please enter a valid email address.")
+
+    if len(password) < 8:
+        return show_error("Password must be at least 8 characters.")
+
+    if password != confirm_password:
+        return show_error("Passwords do not match.")
+
+    duplicate_message = "An account with this email already exists."
+    if get_user_by_email(email) is not None:
+        return show_error(duplicate_message)
+
+    try:
+        create_user(name, email, password)
+    except sqlite3.IntegrityError:
+        return show_error(duplicate_message)
+
+    return redirect(url_for("login", registered=1))
 
 
 @app.route("/login")
 def login():
-    return render_template("login.html")
+    registered = request.args.get("registered") == "1"
+    return render_template("login.html", registered=registered)
 
 
 @app.route("/terms")
