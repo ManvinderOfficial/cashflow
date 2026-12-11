@@ -1,13 +1,23 @@
 import os
 import sqlite3
+from datetime import datetime
 
 from flask import Flask, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
 from database.db import create_user, get_db, get_user_by_email, init_db, seed_db
+from database.queries import (
+    format_inr,
+    get_category_breakdown,
+    get_date_range,
+    get_recent_expenses,
+    get_summary_stats,
+    get_user_profile,
+)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
+app.jinja_env.filters["inr"] = format_inr
 
 with app.app_context():
     init_db()
@@ -114,7 +124,35 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    return "Profile page — coming in Step 4"
+    user_id = session.get("user_id")
+    if not user_id:
+        return redirect(url_for("login"))
+
+    user = get_user_profile(user_id)
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    range_key = "all" if request.args.get("range") == "all" else "month"
+    date_from, date_to = get_date_range(range_key)
+
+    hour = datetime.now().hour
+    if hour < 12:
+        greeting = "Good morning"
+    elif hour < 17:
+        greeting = "Good afternoon"
+    else:
+        greeting = "Good evening"
+
+    return render_template(
+        "profile.html",
+        user=user,
+        greeting=greeting,
+        range_key=range_key,
+        stats=get_summary_stats(user_id, date_from, date_to),
+        categories=get_category_breakdown(user_id, date_from, date_to),
+        expenses=get_recent_expenses(user_id, date_from, date_to),
+    )
 
 
 @app.route("/expenses/add")
