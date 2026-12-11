@@ -65,7 +65,7 @@ Details that are easy to miss:
 - `percent` is rounded down, then every leftover point goes to the largest category, so that share can be several points too high. Calculate shares from `cat.amount` and `stats.total` (strip the commas first). Use the exact value for the chart and a rounded label, with "<1%" for tiny shares. Rounded labels may not add up to exactly 100.
 - `initials` has one letter per word, so limit it to two in the avatar.
 
-Spendly stores expenses only. Do not invent income, balance, savings, budgets, trends or an avatar photo. If a new figure would help and can be calculated from expenses, a parameterized helper in `database/queries.py` is the right place, but check with the user before widening a visual request into backend work.
+Spendly stores expenses only. Do not invent income, balance, savings, budgets or trends. If a new figure would help and can be calculated from expenses, a parameterized helper in `database/queries.py` is the right place, but check with the user before widening a visual request into backend work.
 
 ## Page design
 

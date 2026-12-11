@@ -4,6 +4,8 @@
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile-avatar.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile-filters.css') }}">
 {% endblock %}
 
 {% macro icon(name, size=16) -%}
@@ -37,9 +39,13 @@
 {% block content %}
 <div class="dash">
 
+    {% if error %}
+    <div class="auth-error">{{ error }}</div>
+    {% endif %}
+
     <header class="dash-header">
         <div class="dash-identity">
-            <div class="avatar" aria-hidden="true">{{ user.initials }}</div>
+            {% include "partials/_avatar.html" %}
             <div>
                 <h1 class="dash-greeting">{{ greeting }}, {{ user.name.split()[0] }}</h1>
                 <p class="dash-meta">
@@ -51,12 +57,14 @@
         </div>
 
         <nav class="range-toggle" aria-label="Choose date range">
-            <a href="{{ url_for('profile') }}" class="range-btn{% if range_key == 'month' %} is-current{% endif %}"
-               {% if range_key == 'month' %}aria-current="page"{% endif %}>This month</a>
-            <a href="{{ url_for('profile', range='all') }}" class="range-btn{% if range_key == 'all' %} is-current{% endif %}"
-               {% if range_key == 'all' %}aria-current="page"{% endif %}>All time</a>
+            <a href="{{ url_for('profile', category=filters.category) }}" class="range-btn{% if filters.range_key == 'month' %} is-current{% endif %}"
+               {% if filters.range_key == 'month' %}aria-current="page"{% endif %}>This month</a>
+            <a href="{{ url_for('profile', range='all', category=filters.category) }}" class="range-btn{% if filters.range_key == 'all' %} is-current{% endif %}"
+               {% if filters.range_key == 'all' %}aria-current="page"{% endif %}>All time</a>
         </nav>
     </header>
+
+    {% include "partials/_filters.html" %}
 
     <section class="stat-row" aria-label="Summary">
         <article class="stat-card">
@@ -121,7 +129,7 @@
     </section>
 
     <section class="panel" aria-labelledby="recent-title">
-        <h2 class="panel-title" id="recent-title">Recent Transactions</h2>
+        <h2 class="panel-title" id="recent-title">Recent Transactions{% if stats.count > expenses|length %} (latest {{ expenses|length }} of {{ stats.count }}){% endif %}</h2>
 
         {% if expenses %}
         <ul class="expense-list">

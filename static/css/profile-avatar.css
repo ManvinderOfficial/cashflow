@@ -1,0 +1,115 @@
+/* Profile picture styles (Step 5, subagent 1). Tokens only; no hex values. */
+
+/* Wrapper keeps the avatar and its menu toggle in one flex item. */
+.avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* .avatar itself is defined in profile.css; the photo fills the circle. */
+.avatar { overflow: hidden; }
+
+.avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* Menu toggle (no JavaScript: a native details/summary). */
+.avatar-menu { position: relative; }
+
+.avatar-menu-toggle {
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    padding: 0.2rem 0.4rem;
+    border-radius: var(--radius-sm);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.avatar-menu-toggle::-webkit-details-marker { display: none; }
+
+.avatar-menu-toggle:hover,
+.avatar-menu[open] .avatar-menu-toggle { color: var(--ink); }
+
+.avatar-menu-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Panel opens over the header, so the greeting does not move. */
+.avatar-menu-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 10;
+    width: min(26rem, calc(100vw - 2rem));
+    box-sizing: border-box;
+    padding: 1.25rem 1.5rem;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    /* Reset text inherited from the header so the panel reads cleanly. */
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-align: left;
+    color: var(--ink);
+}
+
+.avatar-menu-panel *,
+.avatar-menu-panel *::before,
+.avatar-menu-panel *::after {
+    box-sizing: border-box;
+}
+
+.avatar-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    min-width: 0;
+}
+
+.avatar-form-label {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+}
+
+.avatar-file {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.6rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.avatar-btn {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.55rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.avatar-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
