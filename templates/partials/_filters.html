@@ -1,0 +1,42 @@
+<section class="filter-bar" aria-labelledby="filter-title">
+    <h2 class="visually-hidden" id="filter-title">Filter expenses</h2>
+
+    <form class="filter-form" action="{{ url_for('profile') }}" method="get">
+        <input type="hidden" name="range" value="{{ 'all' if filters.range_key == 'all' else 'month' }}">
+
+        <div class="filter-field">
+            <label class="filter-label" for="filter-from">From</label>
+            <input class="form-input filter-input" type="date" id="filter-from" name="from"
+                   value="{{ filters.date_from if filters.range_key == 'custom' else '' }}">
+        </div>
+
+        <div class="filter-field">
+            <label class="filter-label" for="filter-to">To</label>
+            <input class="form-input filter-input" type="date" id="filter-to" name="to"
+                   value="{{ filters.date_to if filters.range_key == 'custom' else '' }}">
+        </div>
+
+        <div class="filter-field">
+            <label class="filter-label" for="filter-category">Category</label>
+            <select class="form-input filter-input" id="filter-category" name="category">
+                <option value="">All categories</option>
+                {% for name in category_options %}
+                <option value="{{ name }}"{% if name == filters.category %} selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-actions">
+            <button type="submit" class="btn-primary">Apply</button>
+            <a href="{{ url_for('profile') }}" class="btn-ghost">Clear</a>
+        </div>
+    </form>
+
+    <p class="filter-summary">
+        Showing {{ filters.category or "all categories" }},
+        {%- if filters.range_key == 'custom' %} {{ filters.date_from }} to {{ filters.date_to }}
+        {%- elif filters.range_key == 'all' %} all time
+        {%- else %} this month
+        {%- endif %}
+    </p>
+</section>

@@ -1,0 +1,25 @@
+<div class="avatar-wrap">
+    <div class="avatar"{% if not user.profile_picture %} aria-hidden="true"{% endif %}>
+        {% if user.profile_picture %}
+        <img class="avatar-img" src="{{ url_for('profile_picture') }}" alt="">
+        {% else %}
+        {{ user.initials }}
+        {% endif %}
+    </div>
+
+    <details class="avatar-menu">
+        <summary class="avatar-menu-toggle">Change photo</summary>
+        <div class="avatar-menu-panel">
+            <form class="avatar-form" method="post" action="{{ url_for('upload_profile_picture') }}" enctype="multipart/form-data">
+                <label class="avatar-form-label" for="avatar-picture">Choose a PNG, JPG or WebP image (2 MB max)</label>
+                <input id="avatar-picture" class="form-input avatar-file" type="file" name="picture" accept=".png,.jpg,.jpeg,.webp" required>
+                <button type="submit" class="btn-primary avatar-btn">Upload photo</button>
+            </form>
+            {% if user.profile_picture %}
+            <form class="avatar-form" method="post" action="{{ url_for('delete_profile_picture') }}">
+                <button type="submit" class="btn-ghost avatar-btn">Remove photo</button>
+            </form>
+            {% endif %}
+        </div>
+    </details>
+</div>

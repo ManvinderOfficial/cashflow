@@ -52,6 +52,17 @@ def init_db():
         );
         """
     )
+
+    # CREATE TABLE IF NOT EXISTS does not add columns to a table that already
+    # exists, so add the Step 5 column only when it is missing.
+    user_columns = {row["name"] for row in conn.execute("PRAGMA table_info(users)")}
+    if "profile_picture" not in user_columns:
+        conn.execute("ALTER TABLE users ADD COLUMN profile_picture TEXT")
+
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_expenses_user_date "
+        "ON expenses (user_id, date)"
+    )
     conn.commit()
     conn.close()
 
@@ -120,6 +131,31 @@ def create_user(name, email, password):
         return cursor.lastrowid
     finally:
         conn.close()
+
+
+def set_profile_picture(user_id, filename):
+    """Store the picture file name for a user. Pass None to clear it."""
+    conn = get_db()
+    try:
+        conn.execute(
+            "UPDATE users SET profile_picture = ? WHERE id = ?",
+            (filename, user_id),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def get_profile_picture(user_id):
+    """Return the stored picture file name for a user, or None."""
+    conn = get_db()
+    try:
+        row = conn.execute(
+            "SELECT profile_picture FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+    finally:
+        conn.close()
+    return row["profile_picture"] if row else None
 
 
 if __name__ == "__main__":

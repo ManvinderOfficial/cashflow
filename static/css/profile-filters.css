@@ -1,0 +1,86 @@
+/* Filter form styles (Step 5, subagent 2). Tokens only; no hex values. */
+
+.filter-bar {
+    margin: 0 0 1.5rem;
+    min-width: 0;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    min-width: 0;
+}
+
+.filter-field {
+    display: flex;
+    flex: 1 1 10rem;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.filter-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+}
+
+.filter-input {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+.filter-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-actions .btn-primary,
+.filter-actions .btn-ghost {
+    padding: 0.6rem 1.1rem;
+}
+
+.filter-summary {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .filter-form {
+        padding: 0.875rem 1rem;
+    }
+
+    .filter-field,
+    .filter-actions {
+        flex: 1 1 100%;
+    }
+
+    .filter-actions .btn-primary,
+    .filter-actions .btn-ghost {
+        flex: 1 1 0;
+        text-align: center;
+    }
+}
