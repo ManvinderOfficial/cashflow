@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Spendly{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% macro icon(name, size=16) -%}
+<svg class="icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" focusable="false">
+    {% if name == "food" %}
+    <path d="M4 3v7a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M18 21V3c-2 1-3 4-3 8h3"/>
+    {% elif name == "transport" %}
+    <path d="M5 11l2-5h10l2 5v6H5z"/><path d="M5 15h14"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/>
+    {% elif name == "bills" %}
+    <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>
+    {% elif name == "health" %}
+    <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>
+    {% elif name == "entertainment" %}
+    <rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>
+    {% elif name == "shopping" %}
+    <path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+    {% elif name == "wallet" %}
+    <rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/>
+    {% elif name == "list" %}
+    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+    {% elif name == "star" %}
+    <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>
+    {% else %}
+    <path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>
+    {% endif %}
+</svg>
+{%- endmacro %}
+
+{% block content %}
+<div class="dash">
+
+    <header class="dash-header">
+        <div class="dash-identity">
+            <div class="avatar" aria-hidden="true">{{ user.initials }}</div>
+            <div>
+                <h1 class="dash-greeting">{{ greeting }}, {{ user.name.split()[0] }}</h1>
+                <p class="dash-meta">
+                    <span class="dash-email">{{ user.email }}</span>
+                    <span aria-hidden="true">·</span>
+                    Member since {{ user.member_since }}
+                </p>
+            </div>
+        </div>
+
+        <nav class="range-toggle" aria-label="Choose date range">
+            <a href="{{ url_for('profile') }}" class="range-btn{% if range_key == 'month' %} is-current{% endif %}"
+               {% if range_key == 'month' %}aria-current="page"{% endif %}>This month</a>
+            <a href="{{ url_for('profile', range='all') }}" class="range-btn{% if range_key == 'all' %} is-current{% endif %}"
+               {% if range_key == 'all' %}aria-current="page"{% endif %}>All time</a>
+        </nav>
+    </header>
+
+    <section class="stat-row" aria-label="Summary">
+        <article class="stat-card">
+            <span class="stat-icon">{{ icon("wallet", 20) }}</span>
+            <p class="stat-label">Total spent</p>
+            <p class="stat-figure">{{ stats.total|inr }}</p>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon">{{ icon("list", 20) }}</span>
+            <p class="stat-label">Expenses</p>
+            <p class="stat-figure">{{ stats.count }}</p>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon">{{ icon("star", 20) }}</span>
+            <p class="stat-label">Top category</p>
+            <p class="stat-figure stat-figure--text">{{ stats.top_category }}</p>
+        </article>
+    </section>
+
+    <section class="panel breakdown" aria-labelledby="breakdown-title">
+        <h2 class="panel-title" id="breakdown-title">Where it went</h2>
+
+        {% if categories %}
+        <div class="donut-card" data-donut>
+            <svg class="donut" viewBox="0 0 120 120" role="img"
+                 aria-label="Spending by category: {% for cat in categories %}{{ cat.name }} {{ (cat.share * 100)|round|int }} percent{% if not loop.last %}, {% endif %}{% endfor %}">
+                <g transform="rotate(-90 60 60)">
+                    {% set ns = namespace(offset=0.0) %}
+                    {% for cat in categories %}
+                    {% set pct = cat.share * 100 %}
+                    <circle class="donut-seg cat-{{ cat.name|lower }}" data-cat="{{ cat.name|lower }}"
+                            cx="60" cy="60" r="40" fill="none" stroke-width="16"
+                            pathLength="100"
+                            stroke-dasharray="{{ '%.3f'|format(pct) }} {{ '%.3f'|format(100 - pct) }}"
+                            stroke-dashoffset="{{ '%.3f'|format(-ns.offset) }}"/>
+                    {% set ns.offset = ns.offset + pct %}
+                    {% endfor %}
+                </g>
+                <text class="donut-label" x="60" y="54" text-anchor="middle"
+                      data-default="Total">Total</text>
+                <text class="donut-amount" x="60" y="72" text-anchor="middle"
+                      data-default="{{ stats.total|inr }}">{{ stats.total|inr }}</text>
+            </svg>
+
+            <ul class="legend">
+                {% for cat in categories %}
+                {% set slug = cat.name|lower %}
+                {% set share_label = "&lt;1%" if cat.share < 0.01 else ((cat.share * 100)|round|int)|string ~ "%" %}
+                <li class="legend-item cat-{{ slug }}" data-cat="{{ slug }}" tabindex="0"
+                    data-label="{{ cat.name }}" data-amount="{{ cat.amount|inr }}">
+                    <span class="legend-icon">{{ icon(slug) }}</span>
+                    <span class="legend-name">{{ cat.name }}</span>
+                    <span class="legend-amount">{{ cat.amount|inr }}</span>
+                    <span class="legend-share">{{ share_label|safe }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% else %}
+        <p class="empty-state">No spending to chart for this period.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="recent-title">
+        <h2 class="panel-title" id="recent-title">Recent Transactions</h2>
+
+        {% if expenses %}
+        <ul class="expense-list">
+            {% for e in expenses %}
+            <li class="expense-row">
+                <span class="expense-desc">{{ e.description or "No description" }}</span>
+                <span class="expense-amount">{{ e.amount|inr }}</span>
+                <span class="expense-meta">
+                    <time datetime="{{ e.date }}">{{ e.date_label }}</time>
+                    <span class="pill cat-{{ e.category|lower }}">{{ icon(e.category|lower, 14) }}{{ e.category }}</span>
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-state">No expenses found for this period.</p>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}" defer></script>
+{% endblock %}
