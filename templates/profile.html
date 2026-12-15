@@ -57,9 +57,9 @@
         </div>
 
         <nav class="range-toggle" aria-label="Choose date range">
-            <a href="{{ url_for('profile', category=filters.category) }}" class="range-btn{% if filters.range_key == 'month' %} is-current{% endif %}"
+            <a href="{{ url_for('profile', category=filters.category, sort=filters.sort_key) }}" class="range-btn{% if filters.range_key == 'month' %} is-current{% endif %}"
                {% if filters.range_key == 'month' %}aria-current="page"{% endif %}>This month</a>
-            <a href="{{ url_for('profile', range='all', category=filters.category) }}" class="range-btn{% if filters.range_key == 'all' %} is-current{% endif %}"
+            <a href="{{ url_for('profile', range='all', category=filters.category, sort=filters.sort_key) }}" class="range-btn{% if filters.range_key == 'all' %} is-current{% endif %}"
                {% if filters.range_key == 'all' %}aria-current="page"{% endif %}>All time</a>
         </nav>
     </header>
@@ -112,13 +112,13 @@
             <ul class="legend">
                 {% for cat in categories %}
                 {% set slug = cat.name|lower %}
-                {% set share_label = "&lt;1%" if cat.share < 0.01 else ((cat.share * 100)|round|int)|string ~ "%" %}
+                {% set share_label = "<1%" if cat.share < 0.01 else ((cat.share * 100)|round|int)|string ~ "%" %}
                 <li class="legend-item cat-{{ slug }}" data-cat="{{ slug }}" tabindex="0"
                     data-label="{{ cat.name }}" data-amount="{{ cat.amount|inr }}">
                     <span class="legend-icon">{{ icon(slug) }}</span>
                     <span class="legend-name">{{ cat.name }}</span>
                     <span class="legend-amount">{{ cat.amount|inr }}</span>
-                    <span class="legend-share">{{ share_label|safe }}</span>
+                    <span class="legend-share">{{ share_label }}</span>
                 </li>
                 {% endfor %}
             </ul>
