@@ -133,6 +133,24 @@ def create_user(name, email, password):
         conn.close()
 
 
+def create_expense(user_id, amount, category, expense_date, description):
+    """Insert an expense for a user and return the new expense id.
+
+    `description` may be None. `expense_date` is a YYYY-MM-DD string.
+    """
+    conn = get_db()
+    try:
+        cursor = conn.execute(
+            "INSERT INTO expenses (user_id, amount, category, date, description) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (user_id, amount, category, expense_date, description),
+        )
+        conn.commit()
+        return cursor.lastrowid
+    finally:
+        conn.close()
+
+
 def set_profile_picture(user_id, filename):
     """Store the picture file name for a user. Pass None to clear it."""
     conn = get_db()

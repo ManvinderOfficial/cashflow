@@ -19,6 +19,7 @@ from werkzeug.security import check_password_hash
 from database import queries
 from database.db import (
     CATEGORIES,
+    create_expense,
     create_user,
     get_db,
     get_profile_picture,
@@ -44,6 +45,12 @@ app.jinja_env.filters["inr"] = format_inr
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024 + 64 * 1024
 # Read by the picture routes at request time, so tests can point it elsewhere.
 app.config["AVATAR_DIR"] = os.path.join(app.static_folder, "uploads", "avatars")
+
+# Expense form limits. The template reads these too, so the HTML and the
+# server-side messages cannot drift from the checks.
+EXPENSE_AMOUNT_MIN = 0.01
+EXPENSE_AMOUNT_MAX = 1_000_000
+EXPENSE_DESCRIPTION_MAX = 200
 
 with app.app_context():
     init_db()
@@ -371,9 +378,95 @@ def api_expenses():
 # ===== END SECTION 2 =====
 
 
-@app.route("/expenses/add")
+def _validate_expense_form(form):
+    """Check the add-expense form. Return (values, error); error is None when valid.
+
+    Checks run in order and stop at the first failure. `values` holds the
+    submitted strings so the form can be re-filled after an error. Category
+    is not stripped: it must match the allowlist exactly.
+    """
+    values = {
+        "amount": form.get("amount", "").strip(),
+        "category": form.get("category", ""),
+        "date": form.get("date", "").strip(),
+        "description": form.get("description", "").strip(),
+    }
+
+    if not values["amount"] or not values["category"].strip() or not values["date"]:
+        return values, "All fields except description are required."
+
+    # Round before the range check, so a value such as 0.004 that would be
+    # stored as 0.00 is rejected. nan fails the range check, because every
+    # comparison with nan is False.
+    try:
+        amount = round(float(values["amount"]), 2)
+    except ValueError:
+        amount = None
+    if amount is None or not (EXPENSE_AMOUNT_MIN <= amount <= EXPENSE_AMOUNT_MAX):
+        return values, (
+            f"Amount must be a number between {EXPENSE_AMOUNT_MIN:.2f} "
+            f"and {EXPENSE_AMOUNT_MAX:,}."
+        )
+
+    if values["category"] not in CATEGORIES:
+        return values, "Please choose a valid category."
+
+    # strptime accepts forms like 2024-1-5, so also require the round trip to
+    # match the input exactly.
+    try:
+        parsed_date = datetime.strptime(values["date"], "%Y-%m-%d")
+    except ValueError:
+        return values, "Date must be a valid date that is not in the future."
+    if (
+        parsed_date.strftime("%Y-%m-%d") != values["date"]
+        or parsed_date.date() > datetime.now().date()
+    ):
+        return values, "Date must be a valid date that is not in the future."
+
+    if len(values["description"]) > EXPENSE_DESCRIPTION_MAX:
+        return values, (
+            f"Description must be {EXPENSE_DESCRIPTION_MAX} characters or fewer."
+        )
+
+    return values, None
+
+
+@app.route("/expenses/add", methods=["GET", "POST"])
 def add_expense():
-    return "Add expense — coming in Step 7"
+    user_id = session.get("user_id")
+    if not user_id:
+        return redirect(url_for("login"))
+
+    today = datetime.now().strftime("%Y-%m-%d")
+
+    def render_form(values, error=None):
+        return render_template(
+            "add_expense.html",
+            categories=CATEGORIES,
+            today=today,
+            values=values,
+            error=error,
+            amount_max=EXPENSE_AMOUNT_MAX,
+            description_max=EXPENSE_DESCRIPTION_MAX,
+        )
+
+    if request.method == "GET":
+        return render_form(
+            {"amount": "", "category": "", "date": today, "description": ""}
+        )
+
+    values, error = _validate_expense_form(request.form)
+    if error:
+        return render_form(values, error)
+
+    create_expense(
+        user_id,
+        round(float(values["amount"]), 2),
+        values["category"],
+        values["date"],
+        values["description"] or None,
+    )
+    return redirect(url_for("profile"))
 
 
 @app.route("/expenses/<int:id>/edit")
