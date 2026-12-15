@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics — Spendly{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="analytics-page">
+
+    <header class="analytics-heading">
+        <div class="analytics-title-row">
+            <h1 class="analytics-title">Advanced Analytics</h1>
+            <span class="analytics-badge">
+                <img class="analytics-badge-dot" src="{{ url_for('static', filename='img/analytics/3c26698e417ff301.svg') }}" alt="">
+                Coming Soon
+            </span>
+        </div>
+    </header>
+
+    <section class="analytics-hero">
+        <div class="hero-copy">
+            <div class="hero-eyebrow">
+                <img src="{{ url_for('static', filename='img/analytics/b31768fc0b5fca82.svg') }}" alt="">
+                <span>THE NEXT CHAPTER</span>
+            </div>
+            <h2 class="hero-headline">
+                <span class="hero-headline-line">Your Financial Insights,</span>
+                <span class="hero-headline-accent">Reimagined.</span>
+            </h2>
+            <div class="hero-support">
+                <p class="analytics-hero-subtitle">Something smarter is on the way!</p>
+                <p class="hero-description">Understand where your money goes, track financial trends, and make smarter decisions with a clearer view of your spending.</p>
+            </div>
+            <a href="{{ url_for('profile') }}" class="hero-button">
+                <img src="{{ url_for('static', filename='img/analytics/403078664695a831.svg') }}" alt="">
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="preview-card">
+            <div class="preview-meta">
+                <span class="preview-label">
+                    <img src="{{ url_for('static', filename='img/analytics/a83db8f9caab2fea.svg') }}" alt="">
+                    ANALYTICS PREVIEW
+                </span>
+                <span class="preview-sample">SAMPLE DATA</span>
+            </div>
+
+            <div class="preview-panel">
+                <div class="panel-header">
+                    <span class="panel-heading">Spending overview</span>
+                    <span class="period-chip">Last 6 months</span>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-tile">
+                        <span class="metric-label">Total spent</span>
+                        <span class="metric-value">₹4,280.50</span>
+                        <span class="metric-context metric-context-positive">↓ 8.2% vs. prior period</span>
+                    </div>
+                    <div class="metric-tile">
+                        <span class="metric-label">Top category</span>
+                        <span class="metric-value">Groceries</span>
+                        <span class="metric-context">32% of total spending</span>
+                    </div>
+                </div>
+
+                <div class="trend-chart">
+                    <div class="chart-header">
+                        <span class="chart-title">Monthly spending</span>
+                        <span class="chart-legend">
+                            <img src="{{ url_for('static', filename='img/analytics/fd14768308d2f714.svg') }}" alt="">
+                            Spending
+                        </span>
+                    </div>
+
+                    <div class="chart-plot">
+                        <div class="gridline gridline-top"></div>
+                        <span class="axis-label axis-top">₹1k</span>
+                        <div class="gridline gridline-mid"></div>
+                        <span class="axis-label axis-mid">₹500</span>
+                        <div class="gridline gridline-base"></div>
+                        <span class="axis-label axis-base">₹0</span>
+
+                        <div class="bars">
+                            <span class="bar bar-1"></span>
+                            <span class="bar bar-2"></span>
+                            <span class="bar bar-3"></span>
+                            <span class="bar bar-4"></span>
+                            <span class="bar bar-5"></span>
+                            <span class="bar bar-6"></span>
+                        </div>
+
+                        <img class="trend-line" src="{{ url_for('static', filename='img/analytics/14995b9dd70b9887.svg') }}" alt="">
+                    </div>
+
+                    <div class="month-labels">
+                        <span>Jan</span>
+                        <span>Feb</span>
+                        <span>Mar</span>
+                        <span>Apr</span>
+                        <span>May</span>
+                        <span>Jun</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="analytics-features">
+        <div class="features-heading">
+            <h2 class="features-title">What’s coming</h2>
+            <p class="features-intro">Four new ways to make sense of your spending.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="analytics-feature-card">
+                <div class="feature-icon-tile">
+                    <img src="{{ url_for('static', filename='img/analytics/61c1a1731ccb4a9a.svg') }}" alt="">
+                </div>
+                <div class="feature-copy">
+                    <h3 class="analytics-feature-title">Spending Insights</h3>
+                    <p class="feature-description">See where your money goes and spot changes in your everyday spending.</p>
+                </div>
+            </article>
+
+            <article class="analytics-feature-card">
+                <div class="feature-icon-tile">
+                    <img src="{{ url_for('static', filename='img/analytics/7a77ec6d44b89b32.svg') }}" alt="">
+                </div>
+                <div class="feature-copy">
+                    <h3 class="analytics-feature-title">Category-wise Analysis</h3>
+                    <p class="feature-description">Compare expenses across categories and see what takes the biggest share.</p>
+                </div>
+            </article>
+
+            <article class="analytics-feature-card">
+                <div class="feature-icon-tile">
+                    <img src="{{ url_for('static', filename='img/analytics/1527c9598ef3bbbe.svg') }}" alt="">
+                </div>
+                <div class="feature-copy">
+                    <h3 class="analytics-feature-title">Financial Trends</h3>
+                    <p class="feature-description">Track how your spending changes over time and catch recurring patterns.</p>
+                </div>
+            </article>
+
+            <article class="analytics-feature-card">
+                <div class="feature-icon-tile">
+                    <img src="{{ url_for('static', filename='img/analytics/dc5b00df7c3600d1.svg') }}" alt="">
+                </div>
+                <div class="feature-copy">
+                    <h3 class="analytics-feature-title">Detailed Reports</h3>
+                    <p class="feature-description">Drill into the numbers with clear breakdowns and focused summaries.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

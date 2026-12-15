@@ -1,0 +1,551 @@
+/* ------------------------------------------------------------------ */
+/* Advanced Analytics (Coming Soon)                                    */
+/* Values come from the Figma desktop frame; the mobile frame is      */
+/* covered by the media queries at the bottom.                         */
+/* ------------------------------------------------------------------ */
+
+.analytics-page {
+    background: #f8fafc;
+    padding-bottom: 38px;
+}
+
+.analytics-page > * {
+    max-width: 1248px;
+    margin: 0 auto;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Module heading ---------------------------------------------------- */
+
+.analytics-heading {
+    padding: 33px 0 22px;
+}
+
+.analytics-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.analytics-title {
+    font-family: var(--font-body);
+    font-size: 33px;
+    font-weight: 700;
+    line-height: 42px;
+    letter-spacing: -1.12px;
+    color: #11243a;
+}
+
+.analytics-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border-radius: 100px;
+    background: #ddf8eb;
+    border: 1px solid #b9ead5;
+    color: #116147;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+.analytics-badge-dot {
+    width: 10px;
+    height: 10px;
+}
+
+/* Hero -------------------------------------------------------------- */
+
+.analytics-hero {
+    display: flex;
+    align-items: center;
+    gap: 52px;
+    padding: 48px 52px;
+    border-radius: 28px;
+    background: linear-gradient(to right, #0a172b, #122f43 50%, #114941);
+    overflow: hidden;
+}
+
+.hero-copy {
+    flex: 1 0 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hero-eyebrow span {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 1.8px;
+    color: #8df3c7;
+    white-space: nowrap;
+}
+
+.hero-headline {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -2.5px;
+}
+
+.hero-headline-line {
+    display: block;
+    line-height: 57px;
+    color: #ffffff;
+}
+
+.hero-headline-accent {
+    display: block;
+    line-height: 59px;
+    color: #7ef0bd;
+}
+
+.hero-support {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.analytics-hero-subtitle {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 27px;
+    letter-spacing: -0.25px;
+    color: #ffffff;
+}
+
+.hero-description {
+    font-size: 15px;
+    line-height: 25px;
+    color: #c7d6e5;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 16px;
+    border-radius: 9px;
+    background: #7ef0bd;
+    color: #0a2926;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: -0.1px;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.hero-button:hover {
+    background: #9ff5cf;
+}
+
+.hero-button img {
+    width: 18px;
+    height: 18px;
+}
+
+/* Preview card ------------------------------------------------------ */
+
+.preview-card {
+    flex-shrink: 0;
+    width: 510px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 14px;
+    border-radius: 20px;
+    background: #dbffed1a;
+    border: 1px solid #c4ffea40;
+}
+
+.preview-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+.preview-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 1.2px;
+    color: #ddf8eb;
+    white-space: nowrap;
+}
+
+.preview-label img {
+    width: 7px;
+    height: 7px;
+}
+
+.preview-sample {
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 14px;
+    letter-spacing: 1px;
+    color: #c0dbd6;
+    white-space: nowrap;
+}
+
+.preview-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 17px;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 10px 24px 0 #0216243b;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel-heading {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: -0.25px;
+    color: #13243a;
+    white-space: nowrap;
+}
+
+.period-chip {
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 13px;
+    color: #42566c;
+    white-space: nowrap;
+}
+
+.metric-row {
+    display: flex;
+    gap: 9px;
+}
+
+.metric-tile {
+    flex: 1 0 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f3f7fa;
+}
+
+.metric-label {
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14px;
+    color: #50637a;
+}
+
+.metric-value {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: -0.45px;
+    color: #13243a;
+    white-space: nowrap;
+}
+
+.metric-context {
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 13px;
+    color: #52647a;
+    white-space: nowrap;
+}
+
+.metric-context-positive {
+    color: #147252;
+}
+
+/* Trend chart ------------------------------------------------------- */
+
+.trend-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chart-title {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    color: #22374b;
+    white-space: nowrap;
+}
+
+.chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 12px;
+    color: #50637a;
+    white-space: nowrap;
+}
+
+.chart-legend img {
+    width: 7px;
+    height: 7px;
+}
+
+.chart-plot {
+    position: relative;
+    height: 104px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.gridline {
+    position: absolute;
+    left: 31px;
+    right: 0;
+    height: 1px;
+    background: #e2eaf0;
+}
+
+.gridline-top { top: 7px; }
+.gridline-mid { top: 52.5px; }
+.gridline-base { top: 98px; }
+
+.axis-label {
+    position: absolute;
+    left: 0;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 12px;
+    color: #586b81;
+    white-space: nowrap;
+}
+
+.axis-top { top: 1px; }
+.axis-mid { top: 46.5px; }
+.axis-base { top: 92px; }
+
+/* Six equal columns across the grid; each bar is centred in its column. */
+.bars {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 31px;
+    right: 0;
+    display: flex;
+}
+
+.bars .bar {
+    flex: 1 0 0;
+    position: relative;
+    display: block;
+}
+
+.bars .bar::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 36px;
+    margin-left: -18px;
+    border-radius: 4px;
+    background: #d6f4e9;
+}
+
+.bar-1::before { height: 53.69px; }
+.bar-2::before { height: 64.61px; }
+.bar-3::before { height: 59.15px; }
+.bar-4::before { height: 73.71px; }
+.bar-5::before { height: 63.7px; }
+.bar-6::before { height: 74.62px; background: #9ce9ce; }
+
+.trend-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 448px;
+    height: 104px;
+    max-width: none;
+    pointer-events: none;
+}
+
+.month-labels {
+    display: flex;
+    padding-left: 31px;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 12px;
+    color: #50637a;
+    text-align: center;
+}
+
+.month-labels span {
+    flex: 1 0 0;
+    min-width: 0;
+}
+
+/* Feature highlights ------------------------------------------------ */
+
+.analytics-features {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    padding-top: 40px;
+}
+
+.features-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.features-title {
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 37px;
+    letter-spacing: -0.85px;
+    color: #11243a;
+}
+
+.features-intro {
+    font-size: 14px;
+    line-height: 22px;
+    color: #4b6077;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.analytics-feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-height: 162px;
+    padding: 18px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #e0e9ef;
+    box-shadow: 0 3px 8px 0 #142c440d;
+}
+
+.feature-icon-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #e2f8ef;
+    flex-shrink: 0;
+}
+
+.feature-icon-tile img {
+    width: 22px;
+    height: 22px;
+}
+
+.feature-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.analytics-feature-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 23px;
+    letter-spacing: -0.26px;
+    color: #13263d;
+}
+
+.feature-description {
+    font-size: 13px;
+    line-height: 20px;
+    color: #4b6077;
+}
+
+/* Responsive -------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+    .analytics-hero {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .preview-card {
+        width: 100%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .analytics-page > * {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .analytics-hero {
+        padding: 28px 22px;
+        border-radius: 20px;
+    }
+
+    .analytics-title {
+        font-size: 26px;
+        line-height: 34px;
+    }
+
+    .hero-headline {
+        font-size: 38px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-headline-line,
+    .hero-headline-accent {
+        line-height: 1.12;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
