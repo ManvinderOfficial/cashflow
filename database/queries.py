@@ -7,6 +7,22 @@ from database.db import CATEGORIES, get_db
 
 EM_DASH = "—"
 
+# Sort keys accepted from the request. The ORDER BY text comes only from this
+# dict, never from user input.
+DEFAULT_SORT = "date_desc"
+SORT_ORDERS = {
+    "date_desc": "date DESC, id DESC",
+    "date_asc": "date ASC, id ASC",
+    "amount_desc": "amount DESC, date DESC, id DESC",
+    "amount_asc": "amount ASC, date DESC, id DESC",
+}
+SORT_LABELS = [
+    ("date_desc", "Newest first"),
+    ("date_asc", "Oldest first"),
+    ("amount_desc", "Highest amount"),
+    ("amount_asc", "Lowest amount"),
+]
+
 
 def format_inr(amount):
     """Format a number as ₹ with Indian digit grouping, e.g. ₹ 12,34,567.00."""
@@ -153,15 +169,21 @@ def get_category_breakdown(user_id, date_from, date_to, category=None):
     ]
 
 
-def _fetch_expenses(user_id, date_from, date_to, category, limit):
-    """Return expense rows for the filters, newest first. limit None means no limit."""
+def _fetch_expenses(user_id, date_from, date_to, category, limit,
+                    sort_key=DEFAULT_SORT):
+    """Return expense rows for the filters, in the sort order.
+
+    limit None means no limit. The sort is applied before LIMIT, so a
+    limited list is the top N under the sort.
+    """
+    order_by = SORT_ORDERS.get(sort_key, SORT_ORDERS[DEFAULT_SORT])
     params = _filter_params(user_id, date_from, date_to, category)
     params.append(-1 if limit is None else limit)
     conn = get_db()
     try:
         rows = conn.execute(
             "SELECT id, date, description, category, amount FROM expenses "
-            "WHERE " + FILTER_WHERE + " ORDER BY date DESC, id DESC LIMIT ?",
+            "WHERE " + FILTER_WHERE + " ORDER BY " + order_by + " LIMIT ?",
             params,
         ).fetchall()
     finally:
@@ -177,9 +199,10 @@ def _fetch_expenses(user_id, date_from, date_to, category, limit):
     return expenses
 
 
-def get_recent_expenses(user_id, date_from, date_to, limit=10, category=None):
-    """Return the latest expenses in the period, newest first."""
-    return _fetch_expenses(user_id, date_from, date_to, category, limit)
+def get_recent_expenses(user_id, date_from, date_to, limit=10, category=None,
+                        sort_key=DEFAULT_SORT):
+    """Return the expenses in the period in the sort order (newest first by default)."""
+    return _fetch_expenses(user_id, date_from, date_to, category, limit, sort_key)
 
 
 def build_expense_filters(args):
@@ -201,18 +224,24 @@ def build_expense_filters(args):
     if category not in CATEGORIES:
         category = None
 
+    sort_key = args.get("sort")
+    if sort_key not in SORT_ORDERS:
+        sort_key = DEFAULT_SORT
+
     return {
         "range_key": range_key,
         "date_from": date_from,
         "date_to": date_to,
         "category": category,
+        "sort_key": sort_key,
     }
 
 
 def get_filtered_expenses(user_id, filters, limit=None):
-    """Return expenses matching the filters, newest first. limit None means all rows."""
+    """Return expenses matching the filters, in the sort order. limit None means all rows."""
     return _fetch_expenses(
-        user_id, filters["date_from"], filters["date_to"], filters["category"], limit
+        user_id, filters["date_from"], filters["date_to"], filters["category"], limit,
+        filters.get("sort_key", DEFAULT_SORT),
     )
 
 

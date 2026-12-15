@@ -26,6 +26,15 @@
             </select>
         </div>
 
+        <div class="filter-field">
+            <label class="filter-label" for="filter-sort">Sort by</label>
+            <select class="form-input filter-input" id="filter-sort" name="sort">
+                {% for key, label in sort_options %}
+                <option value="{{ key }}"{% if key == filters.sort_key %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
         <div class="filter-actions">
             <button type="submit" class="btn-primary">Apply</button>
             <a href="{{ url_for('profile') }}" class="btn-ghost">Clear</a>

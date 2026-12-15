@@ -80,6 +80,7 @@ def test_valid_from_and_to_give_custom_range():
         "date_from": "2025-01-01",
         "date_to": "2025-01-31",
         "category": None,
+        "sort_key": "date_desc",
     }
 
 
@@ -113,6 +114,7 @@ def test_range_all_gives_all_with_no_dates():
         "date_from": None,
         "date_to": None,
         "category": None,
+        "sort_key": "date_desc",
     }
 
 

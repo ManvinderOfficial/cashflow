@@ -310,11 +310,13 @@ def _profile_context(user_id, args, error=None):
         "range_key": filters["range_key"],
         "filters": filters,
         "category_options": category_options,
+        "sort_options": queries.SORT_LABELS,
         "error": error,
         "stats": get_summary_stats(user_id, date_from, date_to, category),
         "categories": categories,
         "expenses": get_recent_expenses(
-            user_id, date_from, date_to, category=category
+            user_id, date_from, date_to, category=category,
+            sort_key=filters["sort_key"],
         ),
     }
 
